@@ -1,0 +1,51 @@
+# TA_config.yaml
+# ---------------------------------------------------------------------------
+# Default run settings for TradingAgentsAnalyzer (ta_analyzer.py).
+# Everything here EXCEPT the ticker itself (which you pass to .analyze()).
+# You can still override any of these per-call, e.g.:
+#   analyzer.analyze("AAPL", overrides={"research_depth": "Deep"})
+# ---------------------------------------------------------------------------
+
+# Which analyst agents to run.
+# Valid values: "Market Analyst", "Sentiment Analyst", "News Analyst", "Fundamentals Analyst"
+analysts:
+  - "Market Analyst"
+  - "Sentiment Analyst"
+  - "News Analyst"
+  - "Fundamentals Analyst"
+
+# Research depth controls debate/discussion rounds.
+# Valid values: "Shallow" (1 round), "Medium" (3 rounds), "Deep" (5 rounds)
+research_depth: "Medium"
+
+# LLM company / provider. Valid values (see cli/utils.py _llm_provider_table):
+# openai, google, anthropic, xai, deepseek, qwen, glm, minimax, openrouter,
+# mistral, kimi, groq, nvidia, azure, bedrock, ollama, openai_compatible
+llm_provider: "deepseek"
+
+# Quick-thinking (fast/cheap) LLM engine, used for lighter-weight agent calls.
+quick_think_llm: "deepseek-v4-flash"
+
+# Deep-thinking (slow/powerful) LLM engine, used for heavier reasoning steps
+# (research manager, trader, risk judge, etc.).
+deep_think_llm: "deepseek-v4-pro"
+
+# Optional: override the API base URL for the chosen provider.
+# Leave null to use the provider's default endpoint.
+backend_url: null
+
+# Output language for analyst reports and the final decision.
+output_language: "English"
+
+# Enable LangGraph checkpoint/resume (saves state after each node so a
+# crashed run can resume). Leave false unless you specifically want this.
+checkpoint_enabled: false
+
+# --- Optional provider-specific reasoning knobs (leave null unless needed) ---
+# Only the one matching your llm_provider is used.
+google_thinking_level: null      # e.g. "high", "minimal" (google)
+openai_reasoning_effort: null    # e.g. "low", "medium", "high" (openai)
+anthropic_effort: null           # e.g. "low", "medium", "high" (anthropic)
+
+# Optional sampling temperature (float). Leave null for provider default.
+temperature: null
